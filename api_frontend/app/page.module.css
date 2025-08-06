@@ -1,0 +1,241 @@
+.page {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--heading-font);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 20px 1fr 20px;
+  align-items: center;
+  justify-items: center;
+  padding: 80px;
+  gap: 64px;
+  box-sizing: border-box;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  grid-row-start: 2;
+}
+
+.heading {
+  color: var(--accent-green);
+  font-family: var(--heading-font);
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.02em;
+}
+
+.fallingBits {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100%); opacity: 0.7; }
+  100% { transform: translateY(110vh); opacity: 0.2; }
+}
+
+.fallingBits span {
+  position: absolute;
+  color: #00FF88;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1.2rem;
+  opacity: 0.7;
+  animation: fall linear infinite;
+  user-select: none;
+}
+
+.responsePanel {
+  width: 100%;
+  background: #182030;
+  color: #fff;
+  padding: 32px 32px 32px 32px;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px #00FF8840;
+  font-size: 1.1rem;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  border: 2.5px solid #00FF88;
+  animation: blink-border 1.2s infinite alternate;
+  z-index: 1;
+}
+
+@keyframes blink-border {
+  0% { border-color: #00FF88; box-shadow: 0 0 16px #00FF8840; }
+  60% { border-color: #00FF88; box-shadow: 0 0 24px #00FF88cc; }
+  100% { border-color: #182030; box-shadow: 0 0 8px #00FF8820; }
+}
+
+.responsePanel ol, .responsePanel ul {
+  color: #fff;
+  margin-left: 1.2em;
+  margin-bottom: 1em;
+}
+
+.responsePanel li {
+  margin-bottom: 0.5em;
+}
+
+.responsePanel code {
+  background: #232c3d;
+  color: #00BFFF;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1em;
+}
+
+.codeBlockContainer {
+  background: #2d3748;
+  border-radius: 8px;
+  margin: 1em 0;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #4a5568;
+}
+
+.codeBlockHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a202c;
+  padding: 0.5em 1em;
+  border-bottom: 1px solid #4a5568;
+  color: #a0aec0;
+  font-size: 0.9em;
+}
+
+.codeLanguage {
+  font-weight: bold;
+}
+
+.copyButton {
+  background: #00BFFF;
+  color: #fff;
+  border: none;
+  padding: 0.4em 0.8em;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.2s ease;
+}
+
+.copyButton:hover {
+  background: #00A3D9;
+}
+
+.codeContent {
+  padding: 1em;
+  overflow-x: auto;
+  color: #f7fafc;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.icon {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+
+.main input, .main button {
+  font-family: var(--heading-font);
+  background: #101624;
+  color: #fff;
+  border: 1px solid var(--accent-blue);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+.main textarea {
+  font-family: var(--heading-font);
+  background: #101624;
+  color: #fff;
+  border: 1px solid var(--accent-blue);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 500px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.main button {
+  background: var(--accent-green);
+  color: #101624;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s;
+}
+
+.main button:disabled {
+  background: #444;
+  color: #888;
+}
+
+.tagline {
+  color: var(--accent-blue);
+  font-size: 1.2rem;
+  margin-bottom: 2em;
+  text-align: center;
+  max-width: 600px;
+}
+
+.initialForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.chatEntry {
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.userPrompt {
+  background: #0d121c;
+  color: #00BFFF;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  align-self: flex-end;
+  max-width: 90%;
+}
+
+.responseParagraph {
+  margin-bottom: 1em;
+}
+
+.responseListItem {
+  margin-bottom: 0.5em;
+}
+
+.followUpForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 32px;
+}
